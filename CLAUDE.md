@@ -109,6 +109,7 @@ Quitarlo de `proyectos:` en `indice.md` lo oculta. Borrar su carpeta lo elimina 
 
 - Formato **JPG**, lado largo de **2000 px como máximo**, calidad 80. Cada foto, por debajo de unos 600 KB.
 - Nombres `01.jpg`, `02.jpg`… sin espacios ni tildes.
+- Si te pegan las fotos en el chat, usa la ruta del archivo adjunto. Si no puedes llegar al archivo, pide que las dejen en una carpeta (por ejemplo Descargas) y dime cuál.
 - Las fotos del móvil a veces vienen giradas o en HEIC: conviértelas y comprueba la orientación mirándolas.
 - En Mac: `sips -Z 2000 -s format jpeg -s formatOptions 80 ORIGEN --out 01.jpg`
 - En Windows (PowerShell; sin probar, adáptalo si falla):
