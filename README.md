@@ -1,9 +1,10 @@
-# Irca Estudio · propuesta de diseño web
+# Irca Estudio · web
 
-Propuesta de rediseño **no oficial**. La web oficial es https://ircaestudio.com/
+Propuesta de diseño para la web de Irca Estudio, estudio de arquitectura en Colmenar Viejo (Madrid). Todavía no es la web oficial.
 
-- Página estática: `index.html` + `assets/`. Sin compilación, sin cookies y sin recogida de datos propia.
-- Las fotografías y vídeos **no están en este repositorio**: se cargan desde ircaestudio.com y pertenecen a sus autores.
-- Resúmenes de proyectos redactados para la propuesta; cada ficha enlaza a la original.
-- Tipografías Inter Tight y Newsreader (licencia SIL Open Font), servidas por Google Fonts.
-- La página lleva `noindex` para que no aparezca en buscadores.
+- **Contenido:** `contenido/`, en archivos `.md` (uno por proyecto, más `indice.md` y `estudio.md`).
+- **Cómo se mantiene:** con Claude. Las instrucciones están en [`CLAUDE.md`](CLAUDE.md).
+- **Publicación:** GitHub Pages desde `main`. No hay que compilar nada.
+- **Revisión:** añade `?revisar` a la dirección para ver si falta algo o alguna foto no carga.
+
+Las fotografías antiguas se cargan desde ircaestudio.com. La página no recoge datos; las tipografías las sirve Google Fonts.
