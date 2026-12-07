@@ -96,6 +96,7 @@ function word() {
 function horizontal() {
   const sec = $(".featured"), works = $(".works");
   if (!sec || sec.hidden || still || innerWidth < 900 || !works.children.length) return;
+  if (html.classList.contains("has-tour")) return; // con el recorrido 3D no se repite otro desplazamiento lateral
   const items = $$(".work", works), fit = [1.5, 0.8, 1.5, 16 / 8.4, 1.5, 0.75];
   const head = $(".sec-head", sec);
   sec.classList.add("hz");

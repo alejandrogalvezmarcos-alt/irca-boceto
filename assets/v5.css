@@ -17,6 +17,8 @@ html.v5 .foot-word{color:var(--ink)}
 
 /* ---------- Recorrido ---------- */
 .has-tour .hero{display:none}
+/* El recorrido ya enseña las obras: «Obra seleccionada» no se repite */
+.has-tour .featured{display:none}
 .tour{position:relative;background:#050505;color:#ECE9E2}
 .tour-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%;background:radial-gradient(120% 80% at 50% 46%,#1a1917 0,#070707 60%,#030303 100%)}
 .tour-world{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
@@ -53,6 +55,10 @@ html.v5 .foot-word{color:var(--ink)}
 .th-t{font:400 clamp(30px,4.4vw,78px)/.98 var(--grot);letter-spacing:-.045em;max-width:14ch}
 .th-m{font-size:13px;color:rgba(236,233,226,.62)}
 .th-r{display:flex;flex-direction:column;align-items:end;gap:12px;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:rgba(236,233,226,.6)}
+.th-nav{display:flex;gap:8px;pointer-events:auto}
+.th-nav button{width:44px;height:44px;border:1px solid rgba(236,233,226,.3);border-radius:50%;color:#ECE9E2;font-size:15px;transition:background-color .25s,color .25s,border-color .25s,opacity .25s}
+.th-nav button:hover{background:#ECE9E2;color:#050505;border-color:#ECE9E2}
+.th-nav button:disabled{opacity:.25;pointer-events:none}
 .th-c b{font:300 clamp(28px,3vw,48px)/1 var(--grot);letter-spacing:-.03em;color:#ECE9E2}
 .th-bar{display:block;width:clamp(120px,16vw,260px);height:1px;background:rgba(236,233,226,.2);position:relative}
 .th-bar i{position:absolute;inset:0;background:#ECE9E2;transform:scaleX(var(--tp,0));transform-origin:left}
@@ -70,3 +76,12 @@ html.plano .tw figure{background:var(--bp)}
   .th-r .th-h{display:none}
   .tour-skip{top:84px}
 }
+
+/* ---------- Ajustes del tema negro en piezas que traían color claro fijo ---------- */
+html.v5 .pv-bar{background:rgba(11,11,10,.86);color:var(--ink)}
+html.v5 .phases figure img,html.v5 .phases figure video{background:#1a1916}
+html.v5 .sun h2{font-size:clamp(40px,4.8vw,84px)}
+html.v5 .m-cta a{color:#0B0B0A}
+html.v5 .check{background:#fff;color:#171715}
+html.v5 .check *{color:#171715}
+html.in-tour .m-cta{transform:translateY(160%);visibility:hidden}
