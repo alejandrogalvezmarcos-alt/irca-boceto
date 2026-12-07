@@ -16,7 +16,7 @@ function go(detail) {
   html.classList.add("v4");
   try { word(); } catch (e) { console.warn("[irca v4] portada", e); html.classList.remove("v4"); }
   try { horizontal(); } catch (e) { console.warn("[irca v4] obra", e); }
-  try { cad(); } catch (e) { console.warn("[irca v4] cursor", e); }
+  try { if (!html.classList.contains("v5")) cad(); } catch (e) { console.warn("[irca v4] cursor", e); }
   try { planos(); } catch (e) { console.warn("[irca v4] planos", e); }
   sun3d().catch(e => console.warn("[irca v4] sol 3D", e));
 }

@@ -10,12 +10,12 @@ Hazlo tú de principio a fin: edita, comprueba, publica y dile en dos líneas qu
 - **Todo el contenido está en `contenido/` como archivos `.md`.** La página los lee al abrirse (`assets/app.js`).
 - El diseño está en `index.html` (estructura y textos fijos), `assets/style.css` y `assets/app.js`. Solo se tocan si piden un cambio de diseño o de esos textos.
 - La capa visual «v4» (portada con la palabra «irca», obra seleccionada en horizontal, estudio solar en 3D, cursor de cotas y botón «Planos») está en `assets/v4.css` y `assets/v4.js`. Solo cambia la presentación: el contenido sigue saliendo de `contenido/`. El 3D carga la librería three.js desde cdn.jsdelivr.net; si no carga, se ve el dibujo plano de siempre.
-- La capa «v5» (`assets/v5.css` y `assets/v5.js`) pone la web en negro y cambia la portada por un recorrido en 3D: un pasillo con todos los proyectos de `proyectos:` (en `indice.md`) colgados en las paredes, en ese orden y con su primera foto. Se actualiza solo al añadir o quitar proyectos.
+- La capa «v5» (`assets/v5.css` y `assets/v5.js`) pone la web en negro y cambia la portada por un recorrido en 3D: las obras de la lista `recorrido:` de `contenido/indice.md` (mejor entre 6 y 10), una a una, de frente y con su texto (título, lugar, año y el primer párrafo de la ficha). Para cambiar qué obras salen o su orden, edita esa lista; `(foto 3)` elige otra foto.
 
 | Qué | Dónde |
 |---|---|
 | Un proyecto (datos, texto, fotos, diario de obra) | `contenido/proyectos/<carpeta>/ficha.md` y sus fotos en la misma carpeta |
-| Qué proyectos salen, en qué orden, portada y destacados | `contenido/indice.md` |
+| Qué proyectos salen, en qué orden, recorrido de portada y destacados | `contenido/indice.md` |
 | Frase de portada, contacto, cifras, servicios, artículos del cuaderno, filtros | `contenido/estudio.md` |
 | Presentación, proceso (7 fases), estudio solar, pie de página | `index.html` |
 
