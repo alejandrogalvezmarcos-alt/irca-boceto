@@ -158,3 +158,51 @@ html.v5 .btn{border-radius:99px}
 html.v5 .tag{border-radius:99px;padding:6px 12px 5px}
 html.v5 .hd.solid{background:rgba(11,11,10,.6);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
 html.v5{scrollbar-color:rgba(236,233,226,.22) transparent;scrollbar-width:thin}
+
+/* ---------- v5.6 «Menos texto, más obra» ---------- */
+/* Presentación: solo la frase grande */
+html.v5 .statement-cols{display:none}
+html.v5 .statement{padding-bottom:clamp(40px,6vw,100px)}
+
+/* Qué hacemos: cinco fichas grandes con foto, no una lista de párrafos */
+html.v5 .do-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;border:0;margin-top:clamp(36px,4vw,64px)}
+html.v5 .do-list a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;aspect-ratio:3/4.4;padding:22px;border:0;border-radius:12px;overflow:hidden;isolation:isolate;background:#151513;color:#F2EFE8}
+html.v5 .do-list a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,5,5,.9) 0%,rgba(5,5,5,.25) 55%,rgba(5,5,5,.15) 100%);transition:background-color .5s}
+html.v5 .do-th{position:absolute;inset:0;z-index:-2;display:block;padding:0}
+html.v5 .do-th img{position:absolute;inset:0;width:100%;height:100%;margin:0!important;border:0;object-fit:cover;opacity:0;transition:opacity .6s ease,transform 1.4s var(--ease)}
+html.v5 .do-th img:first-child{opacity:1}
+/* Servicios sin obra publicada: papel milimetrado en vez de foto */
+html.v5 .do-th:empty{background:linear-gradient(rgba(236,233,226,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(236,233,226,.07) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(120% 80% at 80% 0%,rgba(232,184,111,.22),transparent 60%),#121210}
+html.v5 .do-list .n{position:absolute;top:20px;left:22px;color:rgba(242,239,232,.75)}
+html.v5 .do-list h3{font:500 clamp(22px,1.9vw,32px)/1.02 var(--grot);letter-spacing:-.035em;transform:none!important;font-style:normal!important}
+html.v5 .do-list p{font-size:13px;line-height:1.5;color:rgba(242,239,232,.82);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s}
+html.v5 .do-list .go{justify-self:auto;align-self:flex-start;border:1px solid rgba(242,239,232,.35);border-radius:99px;padding:8px 13px 7px;font-size:12px}
+html.v5 .do-list:hover a{opacity:1}
+@media (hover:hover){
+  html.v5 .do-list a:hover p{max-height:8em;opacity:1}
+  html.v5 .do-list a:hover .do-th img:first-child{transform:scale(1.05)}
+  html.v5 .do-list a:hover .go{background:#F2EFE8;color:#070707;border-color:#F2EFE8}
+}
+@media (max-width:1100px) and (min-width:761px){ html.v5 .do-list{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){
+  html.v5 .do-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}
+  html.v5 .do-list::-webkit-scrollbar{display:none}
+  html.v5 .do-list li{flex:0 0 72%;scroll-snap-align:start}
+  html.v5 .do-th{display:block}
+}
+
+/* Archivo: en imágenes por defecto, tarjetas más limpias */
+html.v5 .catalog.grid{gap:clamp(36px,4vw,64px) 16px}
+html.v5 .card strong{font:500 clamp(19px,1.5vw,24px)/1.15 var(--grot);letter-spacing:-.025em;padding-top:16px}
+
+/* Mapa: solo lugares y cuántas obras; el detalle, al pasar por el punto */
+html.v5 .place p{display:none}
+html.v5 .place{padding:12px 0}
+html.v5 .place-top strong{font:400 19px/1.2 var(--grot);letter-spacing:-.02em}
+
+/* Estudio solar: menos explicación, más maqueta */
+html.v5 .sun .lead,html.v5 .sun .fine{display:none}
+
+/* Titulares de sección en palo seco, sin cursiva mezclada */
+html.v5 h2 em{font-family:var(--grot);font-style:normal;font-weight:300;color:rgba(236,233,226,.42)}
+html.v5 .contact h2 em{color:var(--sol)}

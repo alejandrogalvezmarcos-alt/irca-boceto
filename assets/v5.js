@@ -45,6 +45,8 @@ const shell = (() => {
   return { sec, stage, world, gate };
 })();
 function go(d) {
+  // El archivo se abre en imágenes: para quien mira arquitectura, la foto antes que la lista
+  const gb = $('[data-view="grid"]'); if (gb && gb.getAttribute("aria-pressed") !== "true") gb.click();
   try { stageUp(d.P, d.I || {}); } catch (e) { console.warn("[irca v5] portada", e); html.classList.remove("has-tour", "at-gate"); const s = $(".tour"); if (s) s.remove(); }
 }
 if (html.classList.contains("ready") && window.__ircaP) go({ P: window.__ircaP, I: window.__ircaI });
