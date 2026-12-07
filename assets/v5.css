@@ -1,0 +1,72 @@
+/* Irca Estudio · v5 «El recorrido»: portada en 3D y web en negro con tipografía grande. */
+
+/* ---------- Tema: negro, palo seco grande ---------- */
+html.v5:not(.plano){--paper:#0B0B0A;--paper-2:#161614;--ink:#ECE9E2;--mute:#8E8A80;--line:rgba(236,233,226,.14);--dark:#050505;--on-dark:#ECE9E2;--on-dark-mute:#8E8A80;--on-dark-line:rgba(236,233,226,.14);--sol:#E8B86F;--ink-deep:#050505}
+html.v5{--grot:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+html.v5 body{background:var(--paper)}
+html.v5 h2{font-family:var(--grot);font-weight:300;letter-spacing:-.045em;line-height:.95;font-size:clamp(46px,7.4vw,132px)}
+html.v5 h2 em,html.v5 h1 em{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
+html.v5 .statement .big{font-family:var(--grot);font-weight:300;letter-spacing:-.035em;line-height:1.08;font-size:clamp(32px,4.6vw,76px)}
+html.v5 .sec-head{border-top-color:var(--ink)}
+html.v5 .hd.solid{background:rgba(11,11,10,.78);color:var(--ink);border-bottom-color:var(--line)}
+html.v5 .menu{background:var(--paper)}
+html.v5 .seg button[aria-pressed="true"],html.v5 .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html.v5 ::selection{background:var(--sol);color:#000}
+html.v5 .contact h2{font-size:clamp(60px,11vw,210px)}
+html.v5 .foot-word{color:var(--ink)}
+
+/* ---------- Recorrido ---------- */
+.has-tour .hero{display:none}
+.tour{position:relative;background:#050505;color:#ECE9E2}
+.tour-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%;background:radial-gradient(120% 80% at 50% 46%,#1a1917 0,#070707 60%,#030303 100%)}
+.tour-world{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tour-world>*{position:absolute;left:0;top:0;translate:-50% -50%;backface-visibility:hidden}
+
+.tour-floor,.tour-ceil{width:3600px;translate:-50% 0!important;transform-origin:50% 0;background-image:linear-gradient(rgba(236,233,226,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,226,.16) 1px,transparent 1px);background-size:220px 220px;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 92%);mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 92%)}
+.tour-floor{transform:translate3d(0,38vh,400px) rotateX(-90deg)}
+.tour-ceil{transform:translate3d(0,-44vh,400px) rotateX(-90deg);opacity:.45}
+
+.tour-gate{z-index:2;position:absolute;left:50%;top:46%;text-align:center;pointer-events:none;white-space:nowrap;transform-origin:50% 50%;will-change:transform}
+.tour-gate b{display:block;font:500 clamp(150px,38vw,720px)/.8 var(--grot);letter-spacing:-.07em;color:#ECE9E2}
+.tour-gate span{display:block;margin-top:2.2vw;font:300 clamp(16px,1.6vw,26px)/1.3 var(--serif);font-style:italic;color:rgba(236,233,226,.72)}
+
+.tw{display:block;color:#ECE9E2;transform-style:preserve-3d}
+.tw figure{position:relative;overflow:hidden;aspect-ratio:3/2;background:#151513;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.tw figure img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease),filter .6s}
+.tw:hover figure img{filter:brightness(1.08)}
+.tw-n{position:absolute;top:-.72em;left:-.06em;font:200 clamp(70px,9vw,170px)/1 var(--grot);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(236,233,226,.6);pointer-events:none}
+.tw-cap{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:13px}
+.tw-cap b{font-weight:500}
+.tw-cap i{font-style:normal;color:rgba(236,233,226,.55);text-align:right}
+
+.tour-exit{text-align:center;white-space:nowrap}
+.tour-exit p{font:500 11px/1 var(--grot);letter-spacing:.3em;text-transform:uppercase;color:rgba(236,233,226,.6);margin-bottom:24px}
+.tour-exit b{display:block;font:300 clamp(48px,7vw,130px)/.95 var(--grot);letter-spacing:-.05em}
+.tour-exit em{font-family:var(--serif);font-weight:300}
+
+.tour-hud{z-index:3;position:absolute;left:var(--pad);right:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
+.th-l{display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease)}
+.tour-hud.on .th-l{opacity:1;transform:none}
+.tour-hud.swap .th-t{animation:swapin .7s var(--ease)}
+@keyframes swapin{from{clip-path:inset(0 0 100% 0);transform:translateY(30%)}to{clip-path:inset(0 0 0 0);transform:none}}
+.th-k{font:500 10.5px/1 var(--grot);letter-spacing:.24em;text-transform:uppercase;color:var(--sol)}
+.th-t{font:400 clamp(30px,4.4vw,78px)/.98 var(--grot);letter-spacing:-.045em;max-width:14ch}
+.th-m{font-size:13px;color:rgba(236,233,226,.62)}
+.th-r{display:flex;flex-direction:column;align-items:end;gap:12px;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:rgba(236,233,226,.6)}
+.th-c b{font:300 clamp(28px,3vw,48px)/1 var(--grot);letter-spacing:-.03em;color:#ECE9E2}
+.th-bar{display:block;width:clamp(120px,16vw,260px);height:1px;background:rgba(236,233,226,.2);position:relative}
+.th-bar i{position:absolute;inset:0;background:#ECE9E2;transform:scaleX(var(--tp,0));transform-origin:left}
+.th-h{text-transform:uppercase;opacity:var(--intro,1)}
+.tour-skip{z-index:3;position:absolute;right:var(--pad);top:96px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,233,226,.55);border-bottom:1px solid currentColor;padding-bottom:3px}
+.tour-skip:hover{color:#ECE9E2}
+
+html.plano .tour,html.plano .tour-stage{background:var(--bp)}
+html.plano .tw figure{background:var(--bp)}
+
+@media (max-width:760px){
+  .tour-floor{transform:translate3d(0,30vh,400px) rotateX(-90deg)}
+  .tw-n{font-size:64px}
+  .tw-cap{font-size:12px}
+  .th-r .th-h{display:none}
+  .tour-skip{top:84px}
+}

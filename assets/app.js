@@ -849,6 +849,7 @@
     if (/^#p\//.test(location.hash)) openProject(location.hash.slice(3), true);
     else if (location.hash.length > 1) { var tgt = doc.getElementById(location.hash.slice(1)); if (tgt) tgt.scrollIntoView(); }
     html.classList.add("ready");
+    window.__ircaP = P;
     doc.dispatchEvent(new CustomEvent("irca:listo", { detail: { P: P } }));
     if (REVISAR) revisar(P);
   }

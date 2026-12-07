@@ -25,7 +25,7 @@ if (html.classList.contains("ready")) go(); else doc.addEventListener("irca:list
 /* ================= Portada: la palabra «irca» abre la foto ================= */
 function word() {
   const hero = $(".hero"), stick = $(".hero-stick");
-  if (still) { stick.style.setProperty("--o4", 1); return; }
+  if (still || html.classList.contains("v5")) { stick.style.setProperty("--o4", 1); return; }
   const box = doc.createElement("div"); box.className = "word"; box.setAttribute("aria-hidden", "true");
   const svg = svgEl("svg", {}, box);
   stick.appendChild(box);

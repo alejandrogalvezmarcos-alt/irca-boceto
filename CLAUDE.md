@@ -10,6 +10,7 @@ Hazlo tú de principio a fin: edita, comprueba, publica y dile en dos líneas qu
 - **Todo el contenido está en `contenido/` como archivos `.md`.** La página los lee al abrirse (`assets/app.js`).
 - El diseño está en `index.html` (estructura y textos fijos), `assets/style.css` y `assets/app.js`. Solo se tocan si piden un cambio de diseño o de esos textos.
 - La capa visual «v4» (portada con la palabra «irca», obra seleccionada en horizontal, estudio solar en 3D, cursor de cotas y botón «Planos») está en `assets/v4.css` y `assets/v4.js`. Solo cambia la presentación: el contenido sigue saliendo de `contenido/`. El 3D carga la librería three.js desde cdn.jsdelivr.net; si no carga, se ve el dibujo plano de siempre.
+- La capa «v5» (`assets/v5.css` y `assets/v5.js`) pone la web en negro y cambia la portada por un recorrido en 3D: un pasillo con todos los proyectos de `proyectos:` (en `indice.md`) colgados en las paredes, en ese orden y con su primera foto. Se actualiza solo al añadir o quitar proyectos.
 
 | Qué | Dónde |
 |---|---|
