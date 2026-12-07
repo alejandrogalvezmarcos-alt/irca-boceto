@@ -1,0 +1,112 @@
+/* Irca Estudio · v4 «Del plano a la casa».
+   Capa de diseño sobre style.css: portada con la palabra «irca» recortando la foto,
+   obra seleccionada en recorrido horizontal, estudio solar en 3D, cursor de cotas y modo «Planos». */
+
+:root{--ink-deep:#0E0F0D;--bp:#0F3558;--bp-2:#14426C;--bp-line:rgba(214,232,250,.22);--bp-ink:#E4EFFA}
+
+/* ---------- Portada: la palabra abre la foto ---------- */
+.v4 .hero{height:260vh;min-height:0}
+.v4 .hero-stick{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden}
+.v4 .hero-frame{clip-path:none!important}
+.v4 .hero-frame img{transform:none}
+.v4 .hero-copy{opacity:var(--o4,0);transform:translate3d(0,calc((1 - var(--o4,0)) * 4vh),0)}
+.v4 .hero-foot{opacity:var(--o4,0)}
+.v4.js .hero h1 span{animation:none}
+
+.word{position:absolute;inset:0;z-index:2;pointer-events:none}
+.word svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.word .ink{fill:var(--ink-deep)}
+.word text{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:-.045em}
+.word .grid line{stroke:rgba(237,234,226,.06);stroke-width:1}
+.word .cota{stroke:rgba(237,234,226,.55);stroke-width:1;fill:none}
+.word .cota-t{fill:rgba(237,234,226,.75);font:500 11px "Inter Tight",sans-serif;letter-spacing:.16em}
+.word .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:trace 1.6s var(--ease) forwards}
+.word .late{opacity:0;animation:appear .8s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes appear{to{opacity:1}}
+.word-ui{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(30px + env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:space-between;align-items:end;color:var(--on-dark);font-size:12px;letter-spacing:.04em;opacity:calc(1 - var(--p4,0) * 3);pointer-events:none}
+.word-ui p{max-width:34ch;line-height:1.55;color:var(--on-dark-mute)}
+.word-ui p b{display:block;color:var(--on-dark);font-weight:500;font-size:13.5px;letter-spacing:0;margin-bottom:2px}
+.scroll-hint{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.24em;font-size:10px}
+.scroll-hint i{display:block;width:1px;height:46px;background:rgba(237,234,226,.25);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--on-dark);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+
+/* ---------- Cursor de cotas ---------- */
+.has-cad,.has-cad a,.has-cad button{cursor:none}
+.has-cad input,.has-cad textarea,.has-cad select{cursor:auto}
+.cad{position:fixed;left:0;top:0;z-index:140;pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .2s}
+.cad i{position:absolute;background:#fff}
+.cad .h{left:-14px;top:0;width:29px;height:1px}
+.cad .v{left:0;top:-14px;width:1px;height:29px}
+.cad .o{left:-4px;top:-4px;width:9px;height:9px;background:none;border:1px solid #fff;transition:transform .35s var(--ease)}
+.cad span{position:absolute;left:14px;top:12px;font:500 9.5px/1.35 "Inter Tight",sans-serif;letter-spacing:.12em;white-space:pre;font-variant-numeric:tabular-nums;opacity:.85}
+.cad.hot .o{transform:scale(3.2) rotate(45deg)}
+.cad.off{opacity:0}
+.has-cad .cursor{display:none!important}
+
+/* ---------- Obra seleccionada: recorrido horizontal ---------- */
+.featured.hz{padding-bottom:0}
+.hz .works{display:block}
+.hz-pin{position:relative}
+.hz-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz-track{display:flex;align-items:center;gap:clamp(40px,6vw,120px);padding:0 var(--pad);will-change:transform;width:max-content}
+.hz-intro{flex:none;width:min(34vw,520px);align-self:center}
+.hz-intro .label{margin-bottom:20px}
+.hz-intro h2{font-size:clamp(52px,6.6vw,118px)}
+.hz-intro p{margin-top:26px;color:var(--mute);max-width:32ch}
+.hz .work{flex:none;position:relative;width:auto}
+.hz .work figure{height:min(62vh,640px);aspect-ratio:var(--ar,1.5);width:auto}
+.hz .work figure img{transform:translate3d(var(--x,0),0,0) scale(1.18)}
+.hz .work .cap{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:18px;padding-top:18px;max-width:min(560px,80vw)}
+.hz .work .n{position:absolute;right:0;top:-.62em;transform:translateY(-100%);font:200 clamp(90px,11vw,190px)/.8 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--ink);opacity:.9;pointer-events:none}
+.hz .work:nth-child(odd) figure{margin-top:-8vh}
+.hz .work:nth-child(even) figure{margin-top:8vh}
+.hz .work .sum{display:none}
+.hz-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;align-items:center;gap:20px;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;color:var(--mute)}
+.hz-bar i{flex:1;height:1px;background:var(--line);position:relative}
+.hz-bar i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--hz,0));transform-origin:left}
+
+/* ---------- Estudio solar 3D ---------- */
+.sun3d{position:relative;width:100%;aspect-ratio:1/1;max-width:720px;margin:0 auto;cursor:grab;touch-action:pan-y}
+.sun3d:active{cursor:grabbing}
+.sun3d canvas{width:100%!important;height:100%!important;display:block;outline:none}
+.sun3d .hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-mute);pointer-events:none}
+.sun3d .cards{position:absolute;inset:0;pointer-events:none}
+.sun3d .cards b{position:absolute;font:500 10px "Inter Tight",sans-serif;letter-spacing:.2em;color:var(--on-dark-mute);transform:translate(-50%,-50%)}
+.sun-fig.is3d>svg{display:none}
+
+/* ---------- Botón Planos ---------- */
+.bp-btn{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;padding:6px 0}
+.bp-btn i{width:26px;height:14px;border:1px solid currentColor;border-radius:99px;position:relative;transition:background-color .3s}
+.bp-btn i::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:currentColor;transition:transform .35s var(--ease)}
+.bp-btn[aria-pressed="true"] i::after{transform:translateX(12px)}
+
+/* ---------- Modo «Planos»: toda la web como un plano azul ---------- */
+html.plano{--paper:var(--bp);--paper-2:var(--bp-2);--ink:var(--bp-ink);--mute:rgba(228,239,250,.66);--line:var(--bp-line);--dark:#0B2A47;--on-dark:var(--bp-ink);--on-dark-mute:rgba(228,239,250,.62);--on-dark-line:var(--bp-line);--sol:#FFFFFF;--ink-deep:#0B2A47}
+html.plano body{background-color:var(--bp);background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px),linear-gradient(rgba(214,232,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(214,232,250,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;transition:background-color .6s}
+html.plano main img,html.plano .pv img,html.plano .peek img{filter:grayscale(1) invert(1) contrast(1.6) brightness(1.05);mix-blend-mode:screen;opacity:.9}
+html.plano figure,html.plano .hero-frame{background:var(--bp)!important}
+html.plano .hero-frame::after{background:linear-gradient(to bottom,rgba(11,42,71,.3),rgba(11,42,71,0) 40%,rgba(11,42,71,.6))}
+html.plano .hd.solid{background:rgba(15,53,88,.92)}
+html.plano .sun,html.plano .foot,html.plano .live{background:transparent}
+html.plano .btn,html.plano .seg button[aria-pressed="true"]{background:var(--bp-ink);color:var(--bp);border-color:var(--bp-ink)}
+html.plano .hz .work .n{-webkit-text-stroke-color:var(--bp-ink)}
+html.plano h2,html.plano h1,html.plano h3{font-family:"Inter Tight",sans-serif;font-weight:300;letter-spacing:-.03em}
+html.plano ::selection{background:var(--bp-ink);color:var(--bp)}
+html.plano .menu{background:var(--bp)}
+.bp-wipe{position:fixed;inset:0;z-index:160;pointer-events:none;background:var(--bp);clip-path:circle(0 at var(--cx,90%) var(--cy,4%))}
+.bp-wipe.go{animation:wipe .9s cubic-bezier(.76,0,.18,1) forwards}
+.bp-wipe.back{background:#F5F3EE}
+@keyframes wipe{0%{clip-path:circle(0 at var(--cx) var(--cy))}55%{clip-path:circle(150% at var(--cx) var(--cy))}100%{clip-path:circle(150% at var(--cx) var(--cy));opacity:0}}
+
+@media (max-width:900px){
+  .v4 .hero{height:200vh}
+  .word-ui p{display:none}
+  .bp-btn{font-size:0;gap:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .v4 .hero{height:100vh;height:100svh}
+  .word{display:none}
+  .v4 .hero-copy,.v4 .hero-foot{opacity:1;transform:none}
+}

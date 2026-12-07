@@ -16,12 +16,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://ircaestudio.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/v4.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
 
-<div class="loader" aria-hidden="true" hidden><div><b>irca</b><i></i><span>estudio de arquitectura</span></div></div>
 
 <header class="hd">
   <a class="logo" href="#inicio" aria-label="Irca Estudio, inicio"><b>irca</b><span>estudio de<br>arquitectura</span></a>
@@ -33,6 +33,7 @@
     <a href="#contacto">Contacto</a>
   </nav>
   <div class="hd-r">
+    <button type="button" class="bp-btn" aria-pressed="false" title="Ver la web como un plano"><i aria-hidden="true"></i>Planos</button>
     <span class="tag" title="No es la web oficial de Irca Estudio">Propuesta de diseño</span>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
@@ -59,6 +60,7 @@
 <main id="main">
 
 <section class="hero" id="inicio" aria-label="Portada">
+ <div class="hero-stick">
   <div class="hero-frame"></div>
   <div class="hero-copy">
     <h1><span>Casas, clínicas y locales,</span><span><em>de la idea a la llave.</em></span></h1>
@@ -68,6 +70,7 @@
     <div class="bars" role="group" aria-label="Cambiar de imagen"></div>
     <p class="hero-where">Colmenar Viejo · Madrid<br>40° 39′ N &nbsp;3° 46′ O</p>
   </div>
+ </div>
 </section>
 
 <section class="statement">
@@ -274,6 +277,7 @@
 <dialog class="lb" aria-label="Foto ampliada"><button type="button" class="lb-x">Cerrar</button><button type="button" class="lb-p" aria-label="Anterior">←</button><figure><img alt=""></figure><button type="button" class="lb-n" aria-label="Siguiente">→</button><p class="lb-c"></p></dialog>
 
 <noscript><p class="noscript">Esta página necesita JavaScript para mostrar las imágenes. La web de Irca Estudio está en <a href="https://ircaestudio.com/">ircaestudio.com</a>.</p></noscript>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
+<script type="module" src="assets/v4.js?v=3"></script>
 </body>
 </html>

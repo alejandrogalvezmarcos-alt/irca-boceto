@@ -9,6 +9,7 @@ Hazlo tú de principio a fin: edita, comprueba, publica y dile en dos líneas qu
 - Web estática publicada en **GitHub Pages**. No hay compilación ni dependencias: al subir un cambio a `main`, en 1 o 2 minutos está publicado.
 - **Todo el contenido está en `contenido/` como archivos `.md`.** La página los lee al abrirse (`assets/app.js`).
 - El diseño está en `index.html` (estructura y textos fijos), `assets/style.css` y `assets/app.js`. Solo se tocan si piden un cambio de diseño o de esos textos.
+- La capa visual «v4» (portada con la palabra «irca», obra seleccionada en horizontal, estudio solar en 3D, cursor de cotas y botón «Planos») está en `assets/v4.css` y `assets/v4.js`. Solo cambia la presentación: el contenido sigue saliendo de `contenido/`. El 3D carga la librería three.js desde cdn.jsdelivr.net; si no carga, se ve el dibujo plano de siempre.
 
 | Qué | Dónde |
 |---|---|

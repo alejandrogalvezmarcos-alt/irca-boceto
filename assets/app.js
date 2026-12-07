@@ -802,6 +802,7 @@
         var line = (up ? (lit ? "A las " + hhmm(hour) + " le está dando el sol. " : "A las " + hhmm(hour) + " está en sombra. ") : "A las " + hhmm(hour) + " es de noche. ") + notes[face];
         if (title.textContent !== head) title.textContent = head;
         if (txt.textContent !== line) txt.textContent = line;
+        doc.dispatchEvent(new CustomEvent("irca:sol", { detail: { alt: q.alt, az: q.az, turn: turn, lit: lit, up: up, dec: dec, face: face } }));
       }
       function stop() { cancelAnimationFrame(raf); raf = 0; playBtn.setAttribute("aria-pressed", "false"); playBtn.textContent = "Recorrer el día"; txt.parentNode.setAttribute("aria-live", "polite"); }
       playBtn.addEventListener("click", function () {
@@ -824,6 +825,7 @@
         c.addEventListener("click", function () { dec = +c.dataset.v; $$("[data-season] button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); }); draw(); });
       });
       slider.addEventListener("input", function () { if (raf) stop(); hour = +slider.value; draw(); });
+      doc.addEventListener("irca:sol?", draw);
       draw();
     })();
 
@@ -847,6 +849,7 @@
     if (/^#p\//.test(location.hash)) openProject(location.hash.slice(3), true);
     else if (location.hash.length > 1) { var tgt = doc.getElementById(location.hash.slice(1)); if (tgt) tgt.scrollIntoView(); }
     html.classList.add("ready");
+    doc.dispatchEvent(new CustomEvent("irca:listo", { detail: { P: P } }));
     if (REVISAR) revisar(P);
   }
 
