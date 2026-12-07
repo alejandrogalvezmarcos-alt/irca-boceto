@@ -331,7 +331,6 @@ async function sun3d() {
     if (raf) return;
     raf = requestAnimationFrame(function step(now) {
       raf = 0; if (!visible) return;
-      if (!drag && !still) { idle += 1; if (idle > 240) { camAz += 0.04; dirty = true; } } else idle = 0;
       const dr = rotTarget - rot; if (Math.abs(dr) > 0.0005) { rot += dr * (still ? 1 : 0.08); dirty = true; }
       if (dirty) {
         house.rotation.y = rot;

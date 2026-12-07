@@ -540,18 +540,21 @@
 
     /* Proceso: las fases avanzan con el desplazamiento */
     var method = $(".method"), phases = $$(".phases li"), video = $(".phases video"), phase = -1;
-    var pinned = function () { return mq("(min-width: 961px) and (min-height: 620px)"); };
+    var calm = html.classList.contains("calm");   // v5: las fases cambian al pulsarlas, sin fijar la pantalla
+    var pinned = function () { return !calm && mq("(min-width: 961px) and (min-height: 620px)"); };
     function setPhase(n) {
       if (n === phase) return; phase = n;
       phases.forEach(function (li, k) { li.classList.toggle("on", k === n); li.classList.toggle("done", k < n); $("button", li).setAttribute("aria-current", k === n ? "step" : "false"); });
     }
     phases.forEach(function (li, k) {
       $("button", li).addEventListener("click", function () {
+        if (calm) { setPhase(k); return; }
         if (!pinned()) return;
         var span = method.offsetHeight - innerHeight;
         scrollTo({ top: method.getBoundingClientRect().top + scrollY + span * (k + 0.5) / phases.length, behavior: still ? "auto" : "smooth" });
       });
     });
+    if (calm) setPhase(0);
     if (video) {
       var vsrc = ruta(video.dataset.src, "");
       var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
