@@ -15,8 +15,24 @@ const el = (tag, cls, txt) => { const e = doc.createElement(tag); if (cls) e.cla
 const join = a => a.filter(Boolean).join(" · ");
 
 html.classList.add("v5", "calm");
+const T0 = performance.now();
+
+/* La entrada se pinta YA, antes de que llegue el contenido: una sola pantalla negra con «irca»,
+   que no cambia hasta que la primera obra está lista para entrar. */
+const shell = (() => {
+  const hero = $(".hero"); if (!hero) return null;
+  const sec = el("section", "tour"); sec.id = "inicio-obras"; sec.setAttribute("aria-label", "Obras seleccionadas");
+  const stage = el("div", "tour-stage"), world = el("div", "tour-world");
+  stage.appendChild(world); sec.appendChild(stage);
+  const gate = el("div", "tour-gate");
+  gate.innerHTML = `<b aria-hidden="true"><span>i</span><span>r</span><span>c</span><span>a</span></b><p class="tg-line"></p>`;
+  $(".tg-line", gate).textContent = [...hero.querySelectorAll("h1 span")].map(s => s.textContent.trim()).join(" ");
+  stage.appendChild(gate);
+  hero.before(sec); html.classList.add("has-tour", "at-gate");
+  return { sec, stage, world, gate };
+})();
 function go(d) {
-  try { stageUp(d.P, d.I || {}); } catch (e) { console.warn("[irca v5] portada", e); html.classList.remove("has-tour"); const s = $(".tour"); if (s) s.remove(); }
+  try { stageUp(d.P, d.I || {}); } catch (e) { console.warn("[irca v5] portada", e); html.classList.remove("has-tour", "at-gate"); const s = $(".tour"); if (s) s.remove(); }
 }
 if (html.classList.contains("ready") && window.__ircaP) go({ P: window.__ircaP, I: window.__ircaI });
 else doc.addEventListener("irca:listo", e => go(e.detail), { once: true });
@@ -40,19 +56,11 @@ function stageUp(P, I) {
   const items = seleccion(P, I).map((r, i) => ({ ...r, i }));
   const N = items.length; if (!N) return;
 
-  /* ---------- Estructura ---------- */
-  const sec = el("section", "tour"); sec.id = "inicio-obras"; sec.setAttribute("aria-label", "Obras seleccionadas");
+  /* ---------- Estructura (la entrada ya está pintada) ---------- */
+  if (!shell) throw new Error("sin portada");
+  const { sec, stage, world, gate } = shell;
   sec.setAttribute("aria-roledescription", "carrusel");
-  const stage = el("div", "tour-stage");
-  const world = el("div", "tour-world");
-  const floor = el("div", "tour-floor");
-  world.appendChild(floor);
-  stage.appendChild(world); sec.appendChild(stage);
-
-  const gate = el("div", "tour-gate");
-  gate.innerHTML = `<b aria-hidden="true">irca</b><p class="tg-line"></p>`;
   $(".tg-line", gate).textContent = tagline;
-  stage.appendChild(gate);
 
   let u = -1, idx = -1, anim = 0, dragged = false;
 
@@ -101,9 +109,7 @@ function stageUp(P, I) {
   foot.innerHTML = `<a href="#proyectos" class="tf-all">Ver los ${P.length} proyectos</a><a href="#estudio-intro" class="tf-down">Desplaza <i aria-hidden="true"></i></a>`;
   stage.appendChild(foot);
 
-  hero.before(sec);
   const after = $(".statement"); if (after && !after.id) after.id = "estudio-intro";
-  html.classList.add("has-tour");
 
   /* ---------- Medidas y colocación ---------- */
   let W = 0, H = 0, wide = true, PW = 0, X0 = 0, Y0 = 0;
@@ -230,8 +236,11 @@ function stageUp(P, I) {
   layout();
 
   /* ---------- Entrada: la palabra, y luego la primera obra ---------- */
-  setTimeout(() => {
-    idx = 0; show(items[0]);
+  // Espera a que la primera foto esté cargada (máx. 4 s) y a que «irca» se haya leído (1,9 s desde que abre la página)
+  const firstImg = $("img", items[0].el);
+  const ready = new Promise(r => { if (firstImg.complete && firstImg.naturalWidth) r(); else { firstImg.addEventListener("load", r, { once: true }); firstImg.addEventListener("error", r, { once: true }); setTimeout(r, 4000); } });
+  ready.then(() => setTimeout(() => {
+    idx = 0; show(items[0]); html.classList.remove("at-gate");
     tween(-1, 0, 1400, armAuto);
-  }, still ? 0 : 1500);
+  }, still ? 0 : Math.max(0, 1900 - (performance.now() - T0))));
 }
